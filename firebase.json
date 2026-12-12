@@ -7,9 +7,6 @@
       "**/node_modules/**"
     ],
     "redirects": [
-      { "source": "/evove", "destination": "/evove/", "type": 301 },
-      { "source": "/infinitv", "destination": "/infinitv/", "type": 301 },
-      { "source": "/st-clock", "destination": "/st-clock/", "type": 301 },
       { "source": "/src/modules/storefront/presentation/store.html", "destination": "/loja", "type": 301 },
       { "source": "/src/modules/catalog/presentation/catalog.html", "destination": "/catalogo", "type": 301 },
       { "source": "/src/modules/catalog/presentation/product.html", "destination": "/produto", "type": 301 },
