@@ -4,8 +4,8 @@
 
 # VOIDE
 
-Loja virtual da VOIDE: camisas de time, conjuntos, calças, bonés e acessórios. Em produção em
-[voide.shop](https://voide.shop).
+Hub de projetos web da VOIDE hospedado em [voide.shop](https://voide.shop), reunindo **EVOVE**,
+**InfiniTV**, **ST-Clock** e a loja virtual **VOIDE Store**.
 
 O repositório tem duas partes:
 
@@ -66,19 +66,28 @@ React, HTML de entrada e CSS).
 Cada página é uma entrada própria no build do Vite. As URLs amigáveis são resolvidas por um plugin
 no `vite.config.js` durante o desenvolvimento e pelos `rewrites` do `firebase.json` em produção.
 
-| URL                   | Página                   |
-| --------------------- | ------------------------ |
-| `/`                   | Home                     |
-| `/catalogo`           | Catálogo                 |
-| `/produto/:slug`      | Produto                  |
-| `/carrinho`           | Carrinho                 |
-| `/checkout`           | Checkout                 |
-| `/pedidos`            | Pedidos                  |
-| `/conta`              | Minha conta              |
-| `/entrar`             | Login                    |
-| `/entrar/google`      | Login com Google         |
-| `/cadastro`           | Cadastro                 |
-| `/cadastro/completar` | Completar perfil         |
+| URL                   | Página                        |
+| --------------------- | ----------------------------- |
+| `/`                   | Seletor de projetos (Hub)     |
+| `/evove/`             | EVOVE (build Svelte estático) |
+| `/infinitv/`          | InfiniTV                      |
+| `/st-clock/`          | ST-Clock                      |
+| `/loja`               | Loja VOIDE (Home)             |
+| `/catalogo`           | Catálogo                      |
+| `/produto/:slug`      | Produto                       |
+| `/carrinho`           | Carrinho                      |
+| `/checkout`           | Checkout                      |
+| `/pedidos`            | Pedidos                       |
+| `/conta`              | Minha conta                   |
+| `/entrar`             | Login                         |
+| `/entrar/google`      | Login com Google              |
+| `/cadastro`           | Cadastro                      |
+| `/cadastro/completar` | Completar perfil              |
+
+Os projetos externos (`evove`, `infinitv` e `st-clock`) ficam embutidos em `public/` para publicação
+direta no Firebase Hosting. Sempre que atualizar algum deles localmente, rode `npm run sync:projects`
+para recompilar o frontend do EVOVE (com `base=/evove/` e `VITE_API_BASE=https://api.voide.shop`) e
+copiar os arquivos atualizados.
 
 Para criar uma página nova, adicione a entrada em `build.rollupOptions.input` e a rota em
 `devRewrites` no `vite.config.js`, e repita o rewrite no `firebase.json`.
@@ -232,11 +241,12 @@ Colunas aceitas (sem diferenciar maiúsculas nem acentos): `produto`, `categoria
 
 Na raiz:
 
-| Comando           | O que faz                          |
-| ----------------- | ---------------------------------- |
-| `npm run dev`     | Servidor de desenvolvimento do Vite |
-| `npm run build`   | Build de produção em `dist/`       |
-| `npm run preview` | Serve o build localmente           |
+| Comando                 | O que faz                                                    |
+| ----------------------- | ------------------------------------------------------------ |
+| `npm run dev`           | Servidor de desenvolvimento do Vite                          |
+| `npm run build`         | Build de produção em `dist/`                                 |
+| `npm run preview`       | Serve o build localmente                                     |
+| `npm run sync:projects` | Recompila/copia `evove`, `infinitv` e `st-clock` p/ `public/`|
 
 Em `backend/`:
 

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/infinitv/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfiniTV — Simulador de TV a Cabo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a
+    href="/"
+    aria-label="Voltar ao seletor de projetos VOIDE"
+    style="position:fixed;top:14px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(12,12,12,0.72);color:#f5f5f5;border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(8px);font-family:system-ui,-apple-system,sans-serif;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;opacity:0.55;transition:opacity 0.2s ease,border-color 0.2s ease;"
+    onmouseenter="this.style.opacity='1';this.style.borderColor='rgba(255,255,255,0.4)'"
+    onmouseleave="this.style.opacity='0.55';this.style.borderColor='rgba(255,255,255,0.16)'"
+  >&larr; voide.shop</a>
+  <div class="room-ambient" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section class="tv-unit" aria-label="Televisão a cabo InfiniTV">
+      <!-- Top ventilation texture -->
+      <div class="tv-vents" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="tv-body">
+        <!-- Left decorative speaker grille -->
+        <div class="speaker-grille speaker-left" aria-hidden="true"></div>
+
+        <!-- Screen bezel & CRT display -->
+        <div class="screen-housing">
+          <div class="screen-frame" id="screenFrame">
+            <!-- YouTube IFrame API target (non-interactive like real broadcast TV) -->
+            <div class="video-layer" aria-hidden="true">
+              <div id="yt-player"></div>
+            </div>
+
+            <!-- Transparent shield so YouTube controls can never be clicked -->
+            <div class="broadcast-shield" id="broadcastShield" aria-hidden="true"></div>
+
+            <!-- Animated analog TV static canvas -->
+            <canvas id="staticCanvas" class="static-canvas is-visible" aria-hidden="true"></canvas>
+
+            <!-- Subtle CRT scanlines, phosphor vignette & curved glass glare -->
+            <div class="crt-overlay" aria-hidden="true"></div>
+            <div class="glass-glare" aria-hidden="true"></div>
+
+            <!-- Autoplay mute hint (only shown if browser blocks initial sound) -->
+            <div class="osd-mute-hint" id="muteHint" role="status" aria-live="polite" hidden>
+              <span class="mute-dot"></span>
+              <span>ÁUDIO MUDO — CLIQUE EM <strong>CH +</strong> OU PRESSIONE UMA TECLA</span>
+            </div>
+
+            <!-- Top-right classic cable TV channel number OSD -->
+            <div class="osd-channel-corner" id="osdCorner" aria-live="polite">
+              <div class="osd-ch-number" id="osdChNumber">CH 01</div>
+              <div class="osd-ch-signal">CABO • ESTÉREO</div>
+            </div>
+
+            <!-- Bottom cable box EPG banner (appears briefly on channel change) -->
+            <div class="osd-banner" id="osdBanner" aria-live="polite">
+              <div class="osd-banner-left">
+                <div class="osd-badge" id="osdBadge">01</div>
+                <div class="osd-meta">
+                  <div class="osd-network-row">
+                    <span class="osd-network" id="osdNetwork">SINTONIZANDO...</span>
+                    <span class="osd-category" id="osdCategory">CABO</span>
+                  </div>
+                  <div class="osd-program" id="osdProgram">Conectando ao sinal da operadora...</div>
+                </div>
+              </div>
+
+              <div class="osd-banner-right">
+                <div class="osd-clock-row">
+                  <span class="osd-live-pill">NO AR</span>
+                  <span class="osd-clock" id="osdClock">00:00</span>
+                </div>
+                <div class="osd-progress-wrap">
+                  <div class="osd-progress-track">
+                    <div class="osd-progress-fill" id="osdProgressFill"></div>
+                  </div>
+                  <div class="osd-timecode" id="osdTimecode">00:00 / 00:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right decorative speaker grille -->
+        <div class="speaker-grille speaker-right" aria-hidden="true"></div>
+      </div>
+
+      <!-- TV front chin panel: LED display, brand badge & ONLY ONE physical button (CH +) -->
+      <div class="tv-panel">
+        <div class="panel-left">
+          <div class="power-led" aria-hidden="true"></div>
+          <div class="led-display" aria-label="Visor do canal atual">
+            <span class="led-label">CANAL</span>
+            <span class="led-digits" id="ledDigits">01</span>
+          </div>
+        </div>
+
+        <div class="tv-brand" aria-hidden="true">
+          <span class="brand-name">INFINITV</span>
+          <span class="brand-sub">CABLE SYSTEM</span>
+        </div>
+
+        <div class="panel-right">
+          <button
+            type="button"
+            id="nextChannelBtn"
+            class="tv-button"
+            aria-label="Avançar para o próximo canal"
+            title="Próximo canal (CH +)"
+          >
+            <span class="tv-button-cap">
+              <span class="tv-button-icon" aria-hidden="true">▲</span>
+              <span class="tv-button-label">CH +</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TV stand / base -->
+    <div class="tv-stand" aria-hidden="true">
+      <div class="stand-neck"></div>
+      <div class="stand-base"></div>
+    </div>
+
+    <!-- Subtle instruction strip beneath the TV -->
+    <footer class="controls-hint">
+      <span>Clique no botão <strong>CH +</strong> na TV</span>
+      <span class="hint-sep" aria-hidden="true">•</span>
+      <span>Teclado: <kbd>Espaço</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>Enter</kbd> para avançar de canal</span>
+    </footer>
+  </main>
+
+  <script src="channels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

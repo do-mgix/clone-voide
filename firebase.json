@@ -7,6 +7,10 @@
       "**/node_modules/**"
     ],
     "redirects": [
+      { "source": "/evove", "destination": "/evove/", "type": 301 },
+      { "source": "/infinitv", "destination": "/infinitv/", "type": 301 },
+      { "source": "/st-clock", "destination": "/st-clock/", "type": 301 },
+      { "source": "/src/modules/storefront/presentation/store.html", "destination": "/loja", "type": 301 },
       { "source": "/src/modules/catalog/presentation/catalog.html", "destination": "/catalogo", "type": 301 },
       { "source": "/src/modules/catalog/presentation/product.html", "destination": "/produto", "type": 301 },
       { "source": "/src/modules/cart/presentation/cart.html", "destination": "/carrinho", "type": 301 },
@@ -19,6 +23,7 @@
       { "source": "/src/modules/user/presentation/complete-profile.html", "destination": "/cadastro/completar", "type": 301 }
     ],
     "rewrites": [
+      { "source": "/loja", "destination": "/src/modules/storefront/presentation/store.html" },
       { "source": "/catalogo", "destination": "/src/modules/catalog/presentation/catalog.html" },
       { "source": "/produto/**", "destination": "/src/modules/catalog/presentation/product.html" },
       { "source": "/carrinho", "destination": "/src/modules/cart/presentation/cart.html" },
@@ -29,6 +34,7 @@
       { "source": "/cadastro", "destination": "/src/modules/user/presentation/register.html" },
       { "source": "/entrar/google", "destination": "/src/modules/user/presentation/google-login.html" },
       { "source": "/cadastro/completar", "destination": "/src/modules/user/presentation/complete-profile.html" },
+      { "source": "/evove/**", "destination": "/evove/index.html" },
       { "source": "**", "destination": "/index.html" }
     ]
   }

@@ -1,4 +1,8 @@
-export const HOME_PAGE_PATH = '/';
+export const HUB_PAGE_PATH = '/';
+export const HOME_PAGE_PATH = '/loja';
+export const EVOVE_PROJECT_PATH = '/evove/';
+export const INFINITV_PROJECT_PATH = '/infinitv/';
+export const ST_CLOCK_PROJECT_PATH = '/st-clock/';
 export const CATALOG_PAGE_PATH = '/catalogo';
 export const PRODUCT_PAGE_BASE_PATH = '/produto';
 export const CART_PAGE_PATH = '/carrinho';

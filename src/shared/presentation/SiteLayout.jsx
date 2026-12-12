@@ -6,6 +6,7 @@ import {
   CATALOG_PAGE_PATH,
   CART_PAGE_PATH,
   HOME_PAGE_PATH,
+  HUB_PAGE_PATH,
   LOGIN_PAGE_PATH,
   ORDERS_PAGE_PATH,
 } from './page-paths.js';
@@ -104,9 +105,14 @@ export function SiteLayout({ children, activeNav = '' }) {
   return (
     <>
       <nav className="nav">
-        <a href={HOME_PAGE_PATH} className="nav-logo tomorrow-bold">
-          VOIDE
-        </a>
+        <div className="nav-brand-group">
+          <a href={HOME_PAGE_PATH} className="nav-logo tomorrow-bold">
+            VOIDE
+          </a>
+          <a href={HUB_PAGE_PATH} className="nav-hub-pill" title="Voltar ao seletor de projetos">
+            ← Projetos
+          </a>
+        </div>
         <div className="nav-search">
           <input
             className="nav-search-input"
@@ -200,10 +206,10 @@ export function SiteLayout({ children, activeNav = '' }) {
             <h4>Informações</h4>
             <ul>
               <li>
-                <a href="#">Sobre nós</a>
+                <a href={HUB_PAGE_PATH}>Seletor de projetos</a>
               </li>
               <li>
-                <a href="#">Blog e guias</a>
+                <a href="#">Sobre nós</a>
               </li>
               <li>
                 <a href="#">Parcerias</a>
